@@ -18,8 +18,10 @@ Thank you for your interest in contributing!
    go test -race ./...
    ```
 
-## Pull Request Guidelines
+## Branching & Pull Request Guidelines
 
+- **`dev`** is the primary development branch — open all feature and bugfix pull requests against `dev`.
+- **`main`** is the production branch, promoted from `dev` via pull request once CI passes.
 - Keep PRs focused and well-scoped.
 - Add or update unit/integration tests for any gameplay, protocol, or transport changes.
 - Never commit secrets, `.env` files, personal domains, or copyrighted third-party game assets (`*.swf`, `*.dat`, `www/rez/`).

@@ -1,0 +1,33 @@
+# Compiled binaries & build artifacts
+/bangbang-server
+/bangbang-server.new
+/bangbang-server.prev
+/bin/
+*.exe
+*.out
+*.test
+
+# Environment & local secrets
+.env
+.env.*
+!.env.example
+!.env.r2.example
+/data/admin_buff.key
+/data/certs/
+
+# Runtime state, logs & local databases
+/data/packet_log/
+/data/*.sqlite3*
+/runtime/
+/logs/
+*.log
+*.pid
+
+# Tooling / IDE caches
+.wrangler/
+node_modules/
+.work/
+.dist/
+.idea/
+.vscode/
+.DS_Store

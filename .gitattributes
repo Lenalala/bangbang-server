@@ -1,0 +1,14 @@
+# Keep exact bytes: runtime/catalog/native manifests verify file hashes.
+* -text
+*.py text eol=lf
+*.sh text eol=lf
+*.bat text eol=crlf
+*.sqlite3 binary
+*.exe binary
+*.dll binary
+*.pyd binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.swf binary
+*.zip binary

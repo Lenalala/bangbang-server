@@ -1,0 +1,24 @@
+name = "bangbang-assets-worker"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+routes = [
+  { pattern = "bangbang.example.com/rez/*", zone_name = "example.com" },
+  { pattern = "bangbang.example.com/assets/*", zone_name = "example.com" },
+  { pattern = "bangbang.example.com/html5/*", zone_name = "example.com" },
+  { pattern = "bangbang.example.com/mdlist.xml*", zone_name = "example.com" },
+  { pattern = "bangbang.example.com/Tank*", zone_name = "example.com" },
+  { pattern = "bangbang.example.com/clientgoc_native_*", zone_name = "example.com" },
+  { pattern = "bangbang.example.com/4ab4c0daa389fb4ccfb8071949ea0ced.dat*", zone_name = "example.com" },
+  { pattern = "bangbang.example.com/framework_*", zone_name = "example.com" },
+]
+
+[[r2_buckets]]
+binding = "ASSETS_BUCKET"
+bucket_name = "bangbang-assets"
+
+[vars]
+ENABLE_UPSTREAM_FALLBACK = "false"
+UPSTREAM_FALLBACK_URL = "https://assets-origin.example.com"
+CACHE_CONTROL = "public, max-age=86400"
+MAX_FALLBACK_BYTES = "20971520"

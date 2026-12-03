@@ -1,0 +1,26 @@
+[Unit]
+Description=BangBang Go Server
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=bangbang
+Group=bangbang
+WorkingDirectory=/opt/bangbang-server
+EnvironmentFile=-/opt/bangbang-server/.env.production
+LogsDirectory=bangbang
+LogsDirectoryMode=0755
+ExecStartPre=/usr/bin/mkdir -p /var/log/bangbang/archive
+ExecStart=/opt/bangbang-server/bangbang-server
+Restart=on-failure
+RestartSec=5s
+KillSignal=SIGTERM
+TimeoutStopSec=15s
+
+StandardOutput=append:/var/log/bangbang/server.log
+StandardError=append:/var/log/bangbang/server.log
+SyslogIdentifier=bangbang
+
+[Install]
+WantedBy=multi-user.target
